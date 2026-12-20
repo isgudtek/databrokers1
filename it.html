@@ -166,6 +166,7 @@ tailwind.config = { theme: { extend: { colors: { ink: '#0a0a0c', surface: '#1212
       </form>
       <div id="waitDone" class="mt-4 hidden rounded-xl border border-good/40 bg-good/10 p-4 text-[13px] leading-relaxed">
         <p class="font-semibold text-white"><i class="ph ph-check-circle text-good"></i> Sei in lista.</p>
+        <p id="waitStatus" class="mt-2 font-mono text-[11px] text-muted"></p>
         <p class="mt-1 text-muted">Ti scriveremo all'apertura del servizio in Italia. Nel frattempo puoi già calcolare un valore indicativo con la calcolatrice in inglese.</p>
         <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-lg border border-line bg-raised px-4 py-2.5 text-[13px] font-semibold text-white transition hover:border-gray-500">
           Apri la calcolatrice (in inglese) <i class="ph ph-arrow-right"></i>
@@ -343,12 +344,27 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
     if (WAITLIST_ENDPOINT) {
       var payload = { email: v, _subject: 'databrokers1 waitlist lead', locale: 'it_IT', page: 'https://isgudtek.github.io/databrokers1/it.html', ts: new Date().toISOString() };
       if (WAITLIST_ACCESS_KEY) payload.access_key = WAITLIST_ACCESS_KEY;
+      var statusEl = document.getElementById('waitStatus');
       try {
         fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(payload)
-        }).catch(function () {});
+        }).then(function (r) { return r.text(); }).then(function (t) {
+          var msg = t;
+          try { msg = JSON.parse(t).message || t; } catch (e) {}
+          if (statusEl) {
+            if (/confirm|activat/i.test(msg)) {
+              statusEl.textContent = 'Provider sent a confirmation email to the site owner. One-time activation pending.';
+            } else if (/error|unable|invalid|blocked/i.test(msg)) {
+              statusEl.textContent = 'Delivery issue: ' + msg;
+            } else {
+              statusEl.textContent = 'Delivered: ' + msg;
+            }
+          }
+        }).catch(function () {
+          if (statusEl) statusEl.textContent = 'Network error reaching delivery provider. Saved on this device only.';
+        });
       } catch (e) {}
     }
   });
