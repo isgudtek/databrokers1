@@ -315,7 +315,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 //   FormSubmit:  'https://formsubmit.co/you@yourdomain.com'
 // Empty string = save-only mode (localStorage on visitor device).
 var WAITLIST_ENDPOINT = 'https://formsubmit.co/tazzcderq@googlemail.com';
-var WAITLIST_ACCESS_KEY = ''; // Web3Forms only
+var WAITLIST_ACCESS_KEY = '9fa9973b-7bac-4edd-88d6-56e498bf2fba'; // Web3Forms
 var WAITLIST_KEY = 'db1_waitlist_it_IT';
 
 (function () {
@@ -342,7 +342,7 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
     doneEl.classList.remove('hidden');
 
     if (WAITLIST_ENDPOINT) {
-      var payload = { email: v, _subject: 'databrokers1 waitlist lead', message: 'Nuova iscrizione lista d\'attesa dalla pagina it.html', locale: 'it_IT', page: 'https://isgudtek.github.io/databrokers1/it.html', ts: new Date().toISOString() };
+      var payload = { email: v, _subject: 'databrokers1 waitlist lead', subject: 'databrokers1 waitlist lead', from_name: 'databrokers1', message: 'Nuova iscrizione lista d\'attesa dalla pagina it.html', locale: 'it_IT', page: 'https://isgudtek.github.io/databrokers1/it.html', ts: new Date().toISOString() };
       if (WAITLIST_ACCESS_KEY) payload.access_key = WAITLIST_ACCESS_KEY;
       var statusEl = document.getElementById('waitStatus');
       if (statusEl) { statusEl.className = 'mt-2 font-mono text-[11px] text-muted'; statusEl.textContent = 'Sending...'; }
@@ -356,13 +356,16 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
       try {
         fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
-          body: new URLSearchParams(payload).toString()
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
         }).then(function (r) { return r.text(); }).then(function (t) {
           if (settled) return;
           var msg = t;
           try { msg = JSON.parse(t).message || t; } catch (e) {}
-          if (/confirm|activat/i.test(msg)) showStatus(warnCls, 'Provider awaiting one-time activation by site owner.');
+          var okFlag = false;
+          try { okFlag = JSON.parse(t).success === true; } catch (e) {}
+          if (okFlag) showStatus(softOk, 'Delivered: ' + msg);
+          else if (/confirm|activat/i.test(msg)) showStatus(warnCls, 'Provider awaiting one-time activation by site owner.');
           else if (/error|unable|invalid|blocked/i.test(msg)) showStatus(warnCls, 'Provider replied: ' + msg + '. Mail may still arrive; check inbox and spam.');
           else showStatus(softOk, 'Delivered: ' + msg);
         }).catch(function () {
