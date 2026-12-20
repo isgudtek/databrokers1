@@ -315,7 +315,8 @@ document.getElementById('year').textContent = new Date().getFullYear();
 //   Web3Forms:   'https://api.web3forms.com/submit'  (+ add access_key below)
 //   FormSubmit:  'https://formsubmit.co/you@yourdomain.com'
 // Empty string = save-only mode (localStorage on visitor device).
-var WAITLIST_ENDPOINT = 'https://formsubmit.co/tazzcderq@googlemail.com';
+var WAITLIST_ENDPOINT = 'https://api.web3forms.com/submit';
+if (/[?&]echo/.test(location.search)) { WAITLIST_ENDPOINT = 'https://httpbin.org/post'; }
 var WAITLIST_ACCESS_KEY = '9fa9973b-7bac-4edd-88d6-56e498bf2fba'; // Web3Forms
 var WAITLIST_KEY = 'db1_waitlist_it_IT';
 
@@ -352,8 +353,8 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
       var softOk = 'mt-2 font-mono text-[11px] font-semibold text-good';
       var warnCls = 'mt-2 font-mono text-[11px] font-semibold text-warn';
       setTimeout(function () {
-        if (!settled) showStatus(warnCls, 'No reply in 5s. If page shows delivery: web3forms above, request reached out but got no answer. Check inbox and spam.');
-      }, 5000);
+        if (!settled) showStatus(warnCls, 'No reply in 12s. Request sent but no answer. Check inbox, spam, then web3forms.com Submissions.');
+      }, 12000);
       try {
         fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
