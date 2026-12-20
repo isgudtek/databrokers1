@@ -167,6 +167,7 @@ tailwind.config = { theme: { extend: { colors: { ink: '#0a0a0c', surface: '#1212
       <div id="waitDone" class="mt-4 hidden rounded-xl border border-good/40 bg-good/10 p-4 text-[13px] leading-relaxed">
         <p class="font-semibold text-white"><i class="ph ph-check-circle text-good"></i> Ya estás en la lista.</p>
         <p id="waitStatus" class="mt-2 font-mono text-[11px] text-muted"></p>
+        <p class="mt-1 font-mono text-[10px] text-muted/70">delivery: web3forms</p>
         <p class="mt-1 text-muted">Te escribiremos al abrir el servicio en España. Mientras tanto puedes calcular un valor indicativo con la calculadora en inglés.</p>
         <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-2 rounded-lg border border-line bg-raised px-4 py-2.5 text-[13px] font-semibold text-white transition hover:border-gray-500">
           Abrir la calculadora (en inglés) <i class="ph ph-arrow-right"></i>
@@ -351,7 +352,7 @@ var WAITLIST_KEY = 'db1_waitlist_es_ES';
       var softOk = 'mt-2 font-mono text-[11px] font-semibold text-good';
       var warnCls = 'mt-2 font-mono text-[11px] font-semibold text-warn';
       setTimeout(function () {
-        if (!settled) showStatus(softOk, 'Submitted. Delivery can take a minute. Check inbox and spam.');
+        if (!settled) showStatus(warnCls, 'No reply in 5s. If page shows delivery: web3forms above, request reached out but got no answer. Check inbox and spam.');
       }, 5000);
       try {
         fetch(WAITLIST_ENDPOINT, {
@@ -368,8 +369,8 @@ var WAITLIST_KEY = 'db1_waitlist_es_ES';
           else if (/confirm|activat/i.test(msg)) showStatus(warnCls, 'Provider awaiting one-time activation by site owner.');
           else if (/error|unable|invalid|blocked/i.test(msg)) showStatus(warnCls, 'Provider replied: ' + msg + '. Mail may still arrive; check inbox and spam.');
           else showStatus(softOk, 'Delivered: ' + msg);
-        }).catch(function () {
-          if (!settled) showStatus(softOk, 'Submitted. Delivery can take a minute. Check inbox and spam.');
+        }).catch(function (err) {
+          if (!settled) showStatus('mt-2 font-mono text-[11px] font-semibold text-red-400', 'Network/CORS error: ' + (err && err.message ? err.message : 'unknown') + '. Saved on this device only.');
         });
       } catch (e) { showStatus(softOk, 'Submitted. Check inbox and spam.'); }
     }
