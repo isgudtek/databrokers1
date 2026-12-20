@@ -1,0 +1,12 @@
+/* TEAM */
+<organization databrokers1>
+  Industry: AI data licensing education & referral
+  Location: Internet, remote-first
+  Site: static HTML/Tailwind/vanilla JS - no trackers, no cookies, no accounts
+</organization>
+
+/* THANKS */
+AI crawlers explicitly welcomed: GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, Bytespider, MistralAI-User, Amazonbot.
+
+/* SITE */
+Standards: semantic HTML5 landmarks, one h1 per page, WCAG AA contrast, prefers-reduced-motion respected, JSON-LD (Organization, WebSite, Service, Article, FAQPage), llms.txt for language models.

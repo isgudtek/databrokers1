@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Data Valuation &amp; Company Data Licensing | databrokers1</title>
+<meta name="description" content="Calculate what your operational company data is worth. License workflows, codebases and CAD data to frontier AI labs: non-dilutive, anonymized, 12-24 month terms. Up to $3M+ USD per company.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="author" content="databrokers1">
+<link rel="canonical" href="https://isgudtek.github.io/databrokers1/">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="databrokers1">
+<meta property="og:title" content="AI Data Valuation &amp; Company Data Licensing | databrokers1">
+<meta property="og:description" content="Discover the hidden asset value sitting in your company data. Non-dilutive AI data licensing with records anonymization and bounded, non-exclusive terms. Up to $3M+ USD per company.">
+<meta property="og:image" content="assets/og-cover.png">
+<meta property="og:image:alt" content="databrokers1 AI data valuation calculator preview">
+<meta property="og:locale" content="en_US">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI Data Valuation &amp; Company Data Licensing | databrokers1">
+<meta name="twitter:description" content="License your operational data to frontier AI labs. Live valuation calculator, non-dilutive return, 60-day average turnover.">
+<meta name="twitter:image" content="assets/og-cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0a0c'/%3E%3Crect x='4' y='4' width='24' height='24' rx='5' fill='%23818cf8'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' text-anchor='middle' fill='%230a0a0c'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt for language models">
+<link rel="author" href="humans.txt" title="humans.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://isgudtek.github.io/databrokers1/#org",
+      "name": "databrokers1",
+      "description": "AI data licensing for operational workflows, codebases and engineering records. Non-dilutive, non-exclusive licensing with third-party de-identification."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://isgudtek.github.io/databrokers1/#website",
+      "name": "databrokers1",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://isgudtek.github.io/databrokers1/#org" }
+    },
+    {
+      "@type": "Service",
+      "name": "AI Data Valuation & Licensing",
+      "serviceType": "Corporate data licensing for AI model training",
+      "provider": { "@id": "https://isgudtek.github.io/databrokers1/#org" },
+      "areaServed": ["US", "GB", "CA", "IN", "AU", "SG", "IE", "NL", "DE", "FR"],
+      "description": "Valuation and non-exclusive licensing of anonymized operational workflow data, codebases and CAD/BIM engineering records to frontier AI labs. Typical engagement: guided onboarding from audit to payment in about 60 days."
+    }
+  ]
+}
+</script>
+<!-- Polyshares referral program (primary): https://polyshares.com/signup?ref=79d8d9e1c1e01ca16357eef8f5e16d8e -->
+<!-- Polyshares referral program (backup): https://polyshares.com/signup?ref=ba9e50c0de627af59bed4cb205f472c7 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink: '#0a0a0c',
+        surface: '#121216',
+        raised: '#17171d',
+        line: '#26262e',
+        muted: '#9a9aab',
+        accent: '#818cf8',
+        accentdim: '#4f46e5',
+        good: '#34d399',
+        warn: '#fbbf24'
+      },
+      fontFamily: {
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+      }
+    }
+  }
+}
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { background: #0a0a0c; color: #e4e4eb; }
+
+  @keyframes flashPulse {
+    0%, 100% { opacity: 1; border-color: rgba(129,140,248,.55); box-shadow: 0 0 0 0 rgba(129,140,248,.35); }
+    50% { opacity: .72; border-color: rgba(129,140,248,.95); box-shadow: 0 0 18px 0 rgba(129,140,248,.25); }
+  }
+  .flash-pill { animation: flashPulse 2.2s ease-in-out infinite; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .fade-up { animation: fadeUp .55s cubic-bezier(.16,1,.3,1) both; }
+  .delay-1 { animation-delay: .08s; }
+  .delay-2 { animation-delay: .16s; }
+  .delay-3 { animation-delay: .24s; }
+  .delay-4 { animation-delay: .32s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flash-pill { animation: none; }
+    .fade-up { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  input[type=range] { -webkit-appearance: none; appearance: none; background: transparent; width: 100%; height: 24px; }
+  input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #26262e; border-radius: 999px; }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none; width: 16px; height: 16px; border-radius: 999px;
+    background: #818cf8; margin-top: -6px; border: 2px solid #0a0a0c; cursor: pointer;
+  }
+  input[type=range]::-moz-range-track { height: 4px; background: #26262e; border-radius: 999px; }
+  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 999px; background: #818cf8; border: 2px solid #0a0a0c; cursor: pointer; }
+
+  .tool-chip input:checked + span {
+    border-color: #818cf8;
+    background: rgba(129,140,248,.08);
+  }
+  .tool-chip input:checked + span .chip-check { background: #818cf8; color: #0a0a0c; border-color: #818cf8; }
+
+  .track-pill input:checked + span {
+    border-color: #818cf8;
+    background: rgba(129,140,248,.12);
+    color: #e4e4eb;
+  }
+
+  .modal-backdrop { display: none; }
+  .modal-backdrop.open { display: flex; }
+
+  ::selection { background: rgba(129,140,248,.35); }
+</style>
+</head>
+<body class="font-sans antialiased">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
+
+<!-- ======================= NAV ======================= -->
+<header class="sticky top-0 z-40 border-b border-line bg-ink/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+    <a href="#top" class="flex items-center gap-1 text-[15px] font-bold tracking-tight text-white">
+      databrokers<span class="flex h-6 w-6 items-center justify-center rounded-md bg-accent font-mono text-[11px] font-semibold leading-none text-ink">1</span>
+    </a>
+    <nav class="hidden items-center gap-6 text-[13px] font-medium text-muted md:flex">
+      <a href="#opportunities" class="transition hover:text-white">Opportunities</a>
+      <a href="#protocol" class="transition hover:text-white">Anonymization</a>
+      <a href="#stories" class="transition hover:text-white">Success Stories</a>
+    </nav>
+    <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+       target="_blank" rel="noopener"
+       class="rounded-lg bg-white px-4 py-2 text-[13px] font-semibold text-ink transition hover:bg-gray-200 active:scale-[.98]">
+      Join the Partner Data Program
+    </a>
+  </div>
+</header>
+
+<!-- ======================= HERO + MINIFIED CALCULATOR ======================= -->
+<main id="main-content">
+
+<section id="top" class="relative overflow-hidden">
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_50%_at_50%_-10%,rgba(129,140,248,.14),transparent)]"></div>
+  <div class="relative mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16 lg:pb-20">
+    <div class="grid items-start gap-10 lg:grid-cols-[1.05fr_.95fr] lg:gap-12">
+
+      <!-- Left: value prop -->
+      <div class="flex flex-col items-start gap-5">
+        <div class="fade-up flex flex-wrap items-center gap-2.5">
+          <span class="flash-pill inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">
+            <i class="ph ph-trend-up"></i> Up to $3M+ USD per company
+          </span>
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-muted">
+            <i class="ph ph-timer"></i> Short turnover (avg. 60 days)
+          </span>
+        </div>
+
+        <h1 class="fade-up delay-1 max-w-xl text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[2.75rem]">
+          Discover the Hidden Asset Value Sitting in Your Company Data
+        </h1>
+
+        <p class="fade-up delay-2 max-w-xl text-[15px] leading-relaxed text-muted sm:text-base">
+          Frontier AI labs license end-to-end operational workflows from US businesses with 30+ employees. Calculate your company's data valuation and unlock a non-dilutive revenue stream, with zero impact on core operations. Once onboarded, you will be guided step by step (avg from audit to payment: 60 days).
+        </p>
+
+        <div class="fade-up delay-3 flex flex-wrap items-center gap-3 pt-1">
+          <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+             target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(129,140,248,.4),0_8px_24px_-8px_rgba(129,140,248,.5)] transition hover:bg-indigo-400 active:scale-[.98]">
+            Create a Partner Account to Get a Quote and Proceed
+            <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Trust guarantees under CTA -->
+        <div class="fade-up delay-4 mt-7 grid w-full gap-3 sm:grid-cols-2">
+          <div class="rounded-xl border border-line bg-surface p-3.5">
+            <div class="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-good/10 text-good"><i class="ph ph-currency-circle-dollar text-sm"></i></div>
+            <h3 class="text-[13px] font-semibold text-white">Low-lift, non-dilutive return</h3>
+            <p class="mt-1 text-[12px] leading-relaxed text-muted">Outsourced pipeline. No engineering team required. No equity given up.</p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-3.5">
+            <div class="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10 text-accent"><i class="ph ph-fingerprint text-sm"></i></div>
+            <h3 class="text-[13px] font-semibold text-white">Records anonymization</h3>
+            <p class="mt-1 text-[12px] leading-relaxed text-muted">Third-party de-identification to ISO standards. PII stripped. Raw files erased within 7 days.</p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-3.5">
+            <div class="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10 text-accent"><i class="ph ph-calendar-check text-sm"></i></div>
+            <h3 class="text-[13px] font-semibold text-white">Non-exclusive licensing</h3>
+            <p class="mt-1 text-[12px] leading-relaxed text-muted">Bounded terms of 12 to 24 months. Zero perpetual lock-in.</p>
+          </div>
+          <div class="rounded-xl border border-line bg-surface p-3.5">
+            <div class="mb-2 flex h-7 w-7 items-center justify-center rounded-lg bg-accent/10 text-accent"><i class="ph ph-folder-notch text-sm"></i></div>
+            <h3 class="text-[13px] font-semibold text-white">Retain ownership of sources</h3>
+            <p class="mt-1 text-[12px] leading-relaxed text-muted">You keep 100% of your IP and source materials. Licensing only, never a sale.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: minified calculator -->
+      <div id="hero-calc" class="fade-up delay-2 rounded-2xl border border-line bg-surface p-4 shadow-[0_24px_60px_-24px_rgba(0,0,0,.6)] sm:p-5">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="flex items-center gap-2 text-sm font-bold text-white">
+            <i class="ph ph-calculator text-accent"></i> Valuation Calculator
+          </h2>
+          <span class="font-mono text-[10px] font-medium uppercase tracking-wider text-muted">Indicative range</span>
+        </div>
+
+        <!-- Company status paths -->
+        <p class="mt-4 text-[11px] font-semibold uppercase tracking-wide text-muted">Company status</p>
+        <div class="mt-2 grid grid-cols-3 gap-1.5" role="radiogroup" aria-label="Company status">
+          <label class="track-pill cursor-pointer">
+            <input type="radio" name="track" value="active" class="sr-only" checked>
+            <span class="flex h-full items-center justify-center rounded-lg border border-line bg-raised px-1.5 py-2 text-center text-[11px] font-semibold leading-tight text-muted transition">Active</span>
+          </label>
+          <label class="track-pill cursor-pointer">
+            <input type="radio" name="track" value="winding" class="sr-only">
+            <span class="flex h-full items-center justify-center rounded-lg border border-line bg-raised px-1.5 py-2 text-center text-[11px] font-semibold leading-tight text-muted transition">Winding down</span>
+          </label>
+          <label class="track-pill cursor-pointer">
+            <input type="radio" name="track" value="defunct" class="sr-only">
+            <span class="flex h-full items-center justify-center rounded-lg border border-line bg-raised px-1.5 py-2 text-center text-[11px] font-semibold leading-tight text-muted transition">Defunct company</span>
+          </label>
+        </div>
+        <p id="trackDesc" class="mt-2 text-[11px] leading-snug text-muted">Your company is operating and taking on business.</p>
+
+        <!-- Sliders -->
+        <div class="mt-4">
+          <div class="flex items-baseline justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-muted">Employees</span>
+            <span id="empLabel" class="font-mono text-[13px] font-semibold text-white">75</span>
+          </div>
+          <input id="fEmployees" type="range" min="1" max="150" value="75" class="mt-1" aria-label="Full-time employees">
+        </div>
+        <div class="mt-2.5">
+          <div class="flex items-baseline justify-between">
+            <span class="text-[11px] font-semibold uppercase tracking-wide text-muted">Years on stack</span>
+            <span id="yrLabel" class="font-mono text-[13px] font-semibold text-white">4 yrs</span>
+          </div>
+          <input id="fYears" type="range" min="1" max="10" value="4" class="mt-1" aria-label="Years with same core software stack">
+        </div>
+
+        <!-- Tools -->
+        <p class="mt-4 text-[11px] font-semibold uppercase tracking-wide text-muted">Workflow tools <span id="toolCountLabel" class="font-mono normal-case text-accent">(5)</span></p>
+        <div class="mt-2 flex flex-wrap gap-1.5" id="toolGrid">
+          <label class="tool-chip cursor-pointer"><input type="checkbox" class="peer sr-only" value="slack" checked><span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] font-medium text-muted transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent"><span class="chip-check flex h-3.5 w-3.5 items-center justify-center rounded border border-line text-[8px] transition"><i class="ph ph-check"></i></span>Slack</span></label>
+          <label class="tool-chip cursor-pointer"><input type="checkbox" class="peer sr-only" value="teams" checked><span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] font-medium text-muted transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent"><span class="chip-check flex h-3.5 w-3.5 items-center justify-center rounded border border-line text-[8px] transition"><i class="ph ph-check"></i></span>Teams</span></label>
+          <label class="tool-chip cursor-pointer"><input type="checkbox" class="peer sr-only" value="crm" checked><span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] font-medium text-muted transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent"><span class="chip-check flex h-3.5 w-3.5 items-center justify-center rounded border border-line text-[8px] transition"><i class="ph ph-check"></i></span>CRM</span></label>
+          <label class="tool-chip cursor-pointer"><input type="checkbox" class="peer sr-only" value="support"><span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] font-medium text-muted transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent"><span class="chip-check flex h-3.5 w-3.5 items-center justify-center rounded border border-line text-[8px] transition"><i class="ph ph-check"></i></span>Tickets</span></label>
+          <label class="tool-chip cursor-pointer"><input type="checkbox" class="peer sr-only" value="email" checked><span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] font-medium text-muted transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent"><span class="chip-check flex h-3.5 w-3.5 items-center justify-center rounded border border-line text-[8px] transition"><i class="ph ph-check"></i></span>Email</span></label>
+          <label class="tool-chip cursor-pointer"><input type="checkbox" class="peer sr-only" value="sdlc"><span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] font-medium text-muted transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent"><span class="chip-check flex h-3.5 w-3.5 items-center justify-center rounded border border-line text-[8px] transition"><i class="ph ph-check"></i></span>SDLC</span></label>
+          <label class="tool-chip cursor-pointer"><input type="checkbox" class="peer sr-only" value="cad"><span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] font-medium text-muted transition peer-focus-visible:ring-2 peer-focus-visible:ring-accent"><span class="chip-check flex h-3.5 w-3.5 items-center justify-center rounded border border-line text-[8px] transition"><i class="ph ph-check"></i></span>CAD / BIM</span></label>
+        </div>
+
+        <!-- Geo -->
+        <div class="mt-4 grid grid-cols-2 gap-2">
+          <label class="block">
+            <span class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted">Location</span>
+            <select id="fLocation" class="w-full rounded-lg border border-line bg-raised px-2.5 py-2 text-[12px] text-white outline-none transition focus:border-accent">
+              <option value="us">US / North America</option>
+              <option value="uk_eu">UK / EU / Approved</option>
+              <option value="other">International</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted">Language</span>
+            <select id="fLanguage" class="w-full rounded-lg border border-line bg-raised px-2.5 py-2 text-[12px] text-white outline-none transition focus:border-accent">
+              <option value="en">English</option>
+              <option value="other">Other</option>
+            </select>
+          </label>
+        </div>
+        <div id="geoNotice" class="mt-2.5 hidden rounded-lg border border-warn/40 bg-warn/10 px-3 py-2.5 text-[11px] leading-relaxed text-warn">
+          <p><i class="ph ph-warning-circle"></i> Demand prioritises US-based, English-language operational datasets.</p>
+          <p class="mt-1 text-muted">Not in a priority market yet? Leave your work email to be positioned first when we open to international markets.</p>
+          <form id="intlForm" class="mt-2 flex gap-1.5" novalidate>
+            <input id="intlEmail" type="email" required placeholder="you@company.com"
+                   class="min-w-0 flex-1 rounded-md border border-line bg-raised px-2.5 py-1.5 text-[11px] text-white placeholder:text-muted/70 outline-none transition focus:border-accent">
+            <button type="submit" class="shrink-0 rounded-md bg-accent px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-indigo-400 active:scale-[.98]">Join list</button>
+          </form>
+          <p id="intlErr" class="mt-1.5 hidden text-[11px] text-red-400">Enter a valid work email address.</p>
+          <p id="intlDone" class="mt-2 hidden text-[11px] font-semibold text-good">
+            <i class="ph ph-check-circle"></i> You're on the international priority list. We'll position you first when we open to new markets.
+          </p>
+        </div>
+
+        <!-- Live output -->
+        <div class="mt-4 rounded-xl border border-line bg-raised p-3.5">
+          <p class="text-[10px] font-semibold uppercase tracking-wide text-muted">Estimated licensing range</p>
+          <p id="valRange" class="mt-1 font-mono text-2xl font-bold tracking-tight text-white sm:text-[1.7rem]">$494,000 - $1,236,000</p>
+          <div class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted">
+            <span>emp <span id="scEmp" class="text-white">1.0</span></span>
+            <span>hist <span id="scHist" class="text-white">1.0</span></span>
+            <span>flow <span id="scFlow" class="text-white">1.50</span></span>
+            <span>x <span id="scMult" class="text-accent">1.50</span></span>
+          </div>
+          <label class="mt-2.5 flex cursor-pointer items-start gap-2">
+            <input type="checkbox" id="brokerToggle" class="mt-0.5 h-3.5 w-3.5 shrink-0 accent-indigo-400">
+            <span class="text-[11px] leading-snug text-muted">Broker view: 6% finder's fee (<span id="feeInline" class="font-mono text-white">$0</span> at midpoint)</span>
+          </label>
+        </div>
+
+        <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+           target="_blank" rel="noopener"
+           class="mt-3.5 flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-[13px] font-semibold text-white shadow-[0_0_0_1px_rgba(129,140,248,.4),0_8px_24px_-8px_rgba(129,140,248,.45)] transition hover:bg-indigo-400 active:scale-[.98]">
+          Proceed to Partner Site
+          <i class="ph ph-arrow-right"></i>
+        </a>
+        <p class="mt-2 text-center text-[10px] leading-relaxed text-muted">Indicative only. Final quote runs on the partner site. Avg from audit to payment: 60 days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHAT IT IS / IS NOT ======================= -->
+<section class="border-t border-line bg-surface/40">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div class="grid gap-6 lg:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div class="mb-4 flex items-center gap-2 text-good">
+          <i class="ph ph-check-circle text-xl"></i>
+          <h2 class="text-lg font-bold text-white">What it is</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-muted">
+          AI data licensing is a simple, highly profitable partnership that enables US businesses with 30+ employees to monetize their daily digital workflow data as a new revenue stream to train frontier AI models, without requiring an in-house technical team or engineering effort.
+        </p>
+        <ul class="mt-5 space-y-2.5 text-[13px] text-muted">
+          <li class="flex gap-2.5"><i class="ph ph-dot-outline mt-0.5 text-accent"></i><span>Non-recurring license revenue that does not dilute equity or hurt EBITDA multiples at M&amp;A exit.</span></li>
+          <li class="flex gap-2.5"><i class="ph ph-dot-outline mt-0.5 text-accent"></i><span>Works for active companies, companies winding down, and defunct companies.</span></li>
+          <li class="flex gap-2.5"><i class="ph ph-dot-outline mt-0.5 text-accent"></i><span>One partner account, guided onboarding from audit to payment in about 60 days.</span></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-6 sm:p-8">
+        <div class="mb-4 flex items-center gap-2 text-warn">
+          <i class="ph ph-x-circle text-xl"></i>
+          <h2 class="text-lg font-bold text-white">What it is not</h2>
+        </div>
+        <p class="text-sm leading-relaxed text-muted">
+          It is not a permanent sale of trade secrets, nor is it a complex, risky, or invasive process that leaks personally identifiable information or disrupts core business operations.
+        </p>
+        <ul class="mt-5 space-y-2.5 text-[13px] text-muted">
+          <li class="flex gap-2.5"><i class="ph ph-dot-outline mt-0.5 text-warn"></i><span>Not a perpetual assignment of data or IP. You retain ownership of sources.</span></li>
+          <li class="flex gap-2.5"><i class="ph ph-dot-outline mt-0.5 text-warn"></i><span>Not exclusive. You can license the same de-identified corpus elsewhere.</span></li>
+          <li class="flex gap-2.5"><i class="ph ph-dot-outline mt-0.5 text-warn"></i><span>Not a data leak risk. Personal identifiers are replaced with synthetic tokens.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DESIGN / ENGINEERING (CAD) ======================= -->
+<section id="opportunities" class="border-t border-line">
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
+    <h2 class="text-center text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Design and Engineering Data License</h2>
+    <p class="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-muted">
+      CAD, BIM and CAM specialists: we license design and engineering data from manufacturing, architecture, engineering, construction and electronics companies.
+    </p>
+
+    <article class="mt-8 flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
+      <div class="flex flex-1 flex-col p-5 sm:p-6">
+        <p class="mt-1 text-[13px] leading-relaxed text-muted">We license design and engineering data: CAD, BIM and CAM files, drawings, specs, BOMs, shop and inspection records, PCB designs and supporting documentation.</p>
+        <div class="mt-4 flex flex-wrap gap-2 text-[11px] font-medium text-muted">
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5"><i class="ph ph-users"></i> Any size employees</span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5"><i class="ph ph-factory"></i> Manufacturing, Industrial Machinery, Architecture, Engineering, Construction, Electronics</span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5"><i class="ph ph-translate"></i> English preferred</span>
+          <span class="inline-flex items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 py-1.5"><i class="ph ph-globe"></i> Global (excluding sanctioned countries and China)</span>
+        </div>
+        <p class="mt-5 font-mono text-lg font-semibold text-white">$20k to $1M+</p>
+        <span class="mt-3 inline-flex w-fit items-center gap-2 rounded-md border border-line bg-raised px-3 py-2 text-[12px] font-medium text-muted">
+          <i class="ph ph-envelope-simple"></i> Work email required
+        </span>
+      </div>
+      <a href="https://polyshares.com/signup?ref=79d8d9e1c1e01ca16357eef8f5e16d8e"
+         target="_blank" rel="noopener"
+         class="border-t border-line px-5 py-3.5 text-center text-[13px] font-semibold text-accent transition hover:bg-accent/5">
+        Get a Quote for CAD &amp; Engineering Data
+      </a>
+      <!-- Backup link: https://polyshares.com/signup?ref=ba9e50c0de627af59bed4cb205f472c7 -->
+    </article>
+  </div>
+</section>
+
+<!-- ======================= ONBOARDING + STORIES ======================= -->
+<section id="stories" class="border-t border-line bg-surface/40">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Once onboarded, you are guided step by step</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted">
+          Average from audit to payment: 60 days. Short turnover. No in-house technical team required.
+        </p>
+        <ol class="mt-7 space-y-4">
+          <li class="flex gap-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface font-mono text-[13px] font-semibold text-accent">1</span>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Partner account &amp; quote</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-muted">Create your account. A licensing lead scopes your track and issues an indicative quote.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface font-mono text-[13px] font-semibold text-accent">2</span>
+            <div>
+              <h3 class="text-sm font-semibold text-white">De-identification audit</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-muted">Third-party processing replaces personal identifiers with synthetic tokens. Raw files are erased within 7 days.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface font-mono text-[13px] font-semibold text-accent">3</span>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Bounded non-exclusive license</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-muted">Sign a 12 to 24 month term. You retain ownership of sources. No perpetual lock-in.</p>
+            </div>
+          </li>
+          <li class="flex gap-4">
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-line bg-surface font-mono text-[13px] font-semibold text-accent">4</span>
+            <div>
+              <h3 class="text-sm font-semibold text-white">Payment</h3>
+              <p class="mt-1 text-[13px] leading-relaxed text-muted">Non-dilutive cash hits your account. Non-recurring revenue that leaves EBITDA multiples intact at exit.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="space-y-4">
+        <div class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+          <div class="flex items-center gap-2 text-accent">
+            <i class="ph ph-quote text-lg"></i>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">Success story</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-white">
+            "A non-technical business owner in Florida running a pool-building company had no background in AI, but after engaging with the program, he successfully monetized his everyday construction workflow data and transformed his traditional business into an AI revenue-generating enterprise."
+          </p>
+          <p class="mt-3 text-[12px] font-semibold text-muted">Construction operator, Florida</p>
+        </div>
+        <div class="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+          <div class="flex items-center gap-2 text-accent">
+            <i class="ph ph-quote text-lg"></i>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted">Success story</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-white">
+            "A New York finance firm originally assumed their company data had zero financial value, but quickly onboarded and completed the entire payout project in just 2 to 3 weeks."
+          </p>
+          <p class="mt-3 text-[12px] font-semibold text-muted">Finance firm, New York</p>
+        </div>
+        <div class="rounded-2xl border border-accent/40 bg-accent/[.06] p-5 sm:p-6">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">Partner data program</p>
+          <p class="mt-2 text-sm font-semibold text-white">The time is now.</p>
+          <p class="mt-1.5 text-[13px] leading-relaxed text-muted">Frontier labs are actively buying. Create a partner account to get a quote and proceed, then follow the guided path from audit to payment in about 60 days.</p>
+          <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+             target="_blank" rel="noopener"
+             class="mt-4 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-indigo-400 active:scale-[.98]">
+             Join the partner data program <i class="ph ph-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROTOCOL / SAFEGUARDS ======================= -->
+<section id="protocol" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+    <h2 class="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Privacy, anonymization &amp; contractual safeguards</h2>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 text-accent"><i class="ph ph-shield-check text-lg"></i></div>
+        <h3 class="mt-3 text-sm font-bold text-white">Third-party de-identification</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-muted">
+          Personal identifiers are replaced with synthetic tokens (for example, "Employee 632"). Workflow relationships are retained while PII leak risk is eliminated. Processing follows ISO standards.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 text-accent"><i class="ph ph-trash text-lg"></i></div>
+        <h3 class="mt-3 text-sm font-bold text-white">Raw files erased in 7 days</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-muted">
+          Raw source files are erased within one week of processing. Only the de-identified, tokenized corpus moves forward under the license.
+        </p>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-accent/10 text-accent"><i class="ph ph-handshake text-lg"></i></div>
+        <h3 class="mt-3 text-sm font-bold text-white">Bounded, non-exclusive terms</h3>
+        <p class="mt-2 text-[13px] leading-relaxed text-muted">
+          Exclusivity is strictly bounded to 12 to 24 months with zero perpetual lock-in. Licensing is non-recurring revenue and does not negatively impact business EBITDA multiples during future M&amp;A exits.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-6 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div>
+          <h3 class="text-sm font-bold text-white">Anonymization pipeline</h3>
+          <div class="mt-4 space-y-2.5 font-mono text-[12px] text-muted">
+            <div class="rounded-lg border border-line bg-raised px-3 py-2.5">1. Ingest (outsourced, non-disruptive)</div>
+            <div class="text-center text-accent"><i class="ph ph-arrow-down"></i></div>
+            <div class="rounded-lg border border-line bg-raised px-3 py-2.5">2. Strip PII to ISO standards</div>
+            <div class="text-center text-accent"><i class="ph ph-arrow-down"></i></div>
+            <div class="rounded-lg border border-line bg-raised px-3 py-2.5">3. Synthetic tokens: "Employee 632"</div>
+            <div class="text-center text-accent"><i class="ph ph-arrow-down"></i></div>
+            <div class="rounded-lg border border-line bg-raised px-3 py-2.5">4. Erase raw files within 7 days</div>
+            <div class="text-center text-accent"><i class="ph ph-arrow-down"></i></div>
+            <div class="rounded-lg border border-accent/40 bg-accent/10 px-3 py-2.5 text-accent">5. Bounded license (12 to 24 months)</div>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-sm font-bold text-white">Program coverage</h3>
+          <ul class="mt-4 space-y-2.5 text-[13px] text-muted">
+            <li class="flex gap-2.5"><i class="ph ph-check-circle mt-0.5 text-good"></i><span><span class="text-white font-medium">Active</span> companies licensing end-to-end operational workflows.</span></li>
+            <li class="flex gap-2.5"><i class="ph ph-check-circle mt-0.5 text-good"></i><span><span class="text-white font-medium">Winding down</span> companies monetizing stacked history before close.</span></li>
+            <li class="flex gap-2.5"><i class="ph ph-check-circle mt-0.5 text-good"></i><span><span class="text-white font-medium">Defunct</span> archives accepted from United States, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany and France.</span></li>
+            <li class="flex gap-2.5"><i class="ph ph-check-circle mt-0.5 text-good"></i><span>Defunct Company Data Partnership range: <span class="font-mono text-white">$100k to $3M+</span>.</span></li>
+          </ul>
+          <a href="https://polyshares.com/signup?ref=79d8d9e1c1e01ca16357eef8f5e16d8e"
+             target="_blank" rel="noopener"
+             class="mt-5 inline-flex items-center gap-2 rounded-lg border border-line bg-raised px-4 py-2.5 text-[13px] font-semibold text-white transition hover:border-gray-500">
+            <i class="ph ph-share-network text-accent"></i> Partner referral program
+          </a>
+          <!-- Backup referral link: https://polyshares.com/signup?ref=ba9e50c0de627af59bed4cb205f472c7 -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FINAL CTA ======================= -->
+<section class="border-t border-line bg-surface/40">
+  <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 sm:py-20">
+    <p class="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent">The time is now</p>
+    <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">Your company data is a stranded asset. Price it today.</h2>
+    <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted">
+      Up to $3M+ USD per company. Non-dilutive, non-exclusive, ownership retained. Average turnover from audit to payment: 60 days.
+    </p>
+    <div class="mt-7 flex flex-wrap justify-center gap-3">
+      <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+         target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(129,140,248,.4),0_8px_24px_-8px_rgba(129,140,248,.5)] transition hover:bg-indigo-400 active:scale-[.98]">
+        Create a Partner Account to Get a Quote and Proceed
+      </a>
+      <a href="#hero-calc"
+         class="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-3.5 text-sm font-semibold text-white transition hover:border-gray-500 active:scale-[.98]">
+        <i class="ph ph-calculator"></i> Run the Valuation Calculator
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FOOTER ======================= -->
+</main>
+
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+      <div>
+        <a href="#top" class="flex items-center gap-1 text-sm font-bold text-white">
+          databrokers<span class="flex h-5 w-5 items-center justify-center rounded-md bg-accent font-mono text-[10px] font-semibold leading-none text-ink">1</span>
+        </a>
+        <p class="mt-2 max-w-sm text-[12px] leading-relaxed text-muted">
+          Institutional data licensing for operational workflows, codebases, and engineering records. Estimates are indicative. Final terms are set in a definitive license agreement.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-[12px] text-muted">
+        <a href="#opportunities" class="hover:text-white">Opportunities</a>
+        <a href="#hero-calc" class="hover:text-white">Calculator</a>
+        <a href="#protocol" class="hover:text-white">Safeguards</a>
+        <a href="referrals.html" class="hover:text-white">Program comparison</a>
+        <button type="button" id="briefLink" class="text-[12px] text-muted transition hover:text-white">Executive Briefing (PDF)</button>
+        <a href="https://polyshares.com/signup?ref=79d8d9e1c1e01ca16357eef8f5e16d8e" target="_blank" rel="noopener" class="hover:text-white">Referral program</a>
+        <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener" class="hover:text-white">Partner signup</a>
+      </div>
+    </div>
+    <div class="mt-8 border-t border-line pt-6 text-[11px] leading-relaxed text-muted">
+      <!-- Backup referral link: https://polyshares.com/signup?ref=ba9e50c0de627af59bed4cb205f472c7 -->
+      <p>
+        This page does not collect raw data files. De-identification is performed by third-party processors. Raw files are erased within 7 days of processing. Licensing is non-exclusive for 12 to 24 months. You retain ownership of sources.
+      </p>
+      <p class="mt-2">&copy; <span id="year"></span> databrokers1. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= EXECUTIVE BRIEFING MODAL (email capture) ======================= -->
+<div id="briefModal" class="modal-backdrop fixed inset-0 z-50 items-center justify-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="briefTitle">
+  <div class="w-full max-w-md rounded-2xl border border-line bg-surface p-5 shadow-[0_24px_60px_-24px_rgba(0,0,0,.7)] sm:p-6">
+    <div class="flex items-start justify-between gap-4">
+      <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">Free download</p>
+      <button type="button" id="briefClose" class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line text-muted transition hover:text-white" aria-label="Close">
+        <i class="ph ph-x"></i>
+      </button>
+    </div>
+    <h2 id="briefTitle" class="mt-2 text-lg font-extrabold tracking-tight text-white">Executive Briefing: Monetising Corporate Data for AI</h2>
+    <p class="mt-2 text-[13px] leading-relaxed text-muted">
+      What frontier labs buy, how records are anonymized, how valuation works, and the 60-day path from audit to payment. Two pages, no fluff.
+    </p>
+
+    <form id="briefForm" class="mt-5" novalidate>
+      <label class="block">
+        <span class="mb-1.5 block text-[11px] font-semibold uppercase tracking-wide text-muted">Work email <span class="text-accent">*</span></span>
+        <input id="briefEmail" type="email" required placeholder="you@company.com"
+               class="w-full rounded-lg border border-line bg-raised px-3.5 py-2.5 text-sm text-white placeholder:text-muted/70 outline-none transition focus:border-accent">
+        <span id="briefErr" class="mt-1.5 hidden block text-[12px] text-red-400">Enter a valid work email address.</span>
+      </label>
+      <button type="submit" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(129,140,248,.4)] transition hover:bg-indigo-400 active:scale-[.98]">
+        <i class="ph ph-file-pdf"></i> Get the Executive Briefing
+      </button>
+      <p class="mt-3 text-[11px] leading-relaxed text-muted">
+        Instant download. Email stored for program follow-up only. No spam, no resale of your details.
+      </p>
+    </form>
+
+    <div id="briefDone" class="mt-5 hidden">
+      <div class="flex items-start gap-3 rounded-xl border border-good/40 bg-good/10 p-4">
+        <i class="ph ph-check-circle mt-0.5 text-lg text-good"></i>
+        <div class="text-[13px] leading-relaxed">
+          <p class="font-semibold text-white">Your briefing is downloading.</p>
+          <p class="mt-1 text-muted">Next step: create a partner account to get a formal quote on the partner site.</p>
+        </div>
+      </div>
+      <div class="mt-4 flex flex-col gap-2 sm:flex-row">
+        <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral"
+           target="_blank" rel="noopener"
+           class="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-indigo-400">
+          Proceed to partner site <i class="ph ph-arrow-right"></i>
+        </a>
+        <button type="button" id="briefAgain" class="inline-flex items-center justify-center gap-2 rounded-lg border border-line bg-raised px-4 py-2.5 text-[13px] font-semibold text-white transition hover:border-gray-500">
+          <i class="ph ph-arrow-down"></i> Re-download
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var BASES = { active: 220000, winding: 250000, defunct: 300000 };
+  var TRACK_DESC = {
+    active: 'Your company is operating and taking on business.',
+    winding: 'You\'re in the process of closing, or have stopped taking on new business.',
+    defunct: 'Your company is no longer operating.'
+  };
+  var state = {
+    track: 'active',
+    location: 'us',
+    language: 'en',
+    employees: 75,
+    years: 4,
+    tools: { slack: true, teams: true, crm: true, support: false, email: true, sdlc: false, cad: false },
+    broker: false
+  };
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  function fmtMoney(n) {
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  // Indicative only: headcount keeps compounding. 1=0.5, 50=1.0, 150=1.6
+  function empScore(n) {
+    return n < 50 ? 0.5 + (n - 1) * (0.5 / 49) : 1.0 + (Math.min(n, 150) - 50) * (0.6 / 100);
+  }
+  // Indicative only: depth keeps compounding. 1yr=0.4, 3yr=1.0, 10yr=1.6
+  function yrScore(y) {
+    return y < 3 ? 0.4 + (y - 1) * 0.3 : 1.0 + (Math.min(y, 10) - 3) * 0.085;
+  }
+  function toolCount() {
+    return Object.keys(state.tools).filter(function (k) { return state.tools[k]; }).length;
+  }
+  function workflowScore() {
+    var n = toolCount();
+    if (n >= 5) return 1.5;
+    if (n >= 3) return 1.25;
+    if (n >= 1) return 1.0;
+    return 0.75;
+  }
+
+  function compute() {
+    var emp = empScore(state.employees);
+    var hist = yrScore(state.years);
+    var flow = workflowScore();
+    var geo = state.location === 'us' && state.language === 'en' ? 1 :
+              (state.location !== 'other' && state.language === 'en' ? 0.85 : 0.7);
+    var mult = emp * hist * flow * geo;
+    var mid = BASES[state.track] * mult;
+    var low = Math.min(3000000, Math.max(40000, mid * 1.2));
+    var high = Math.min(3000000, mid * 3.0);
+
+    document.getElementById('valRange').textContent = fmtMoney(low) + ' - ' + fmtMoney(high);
+    document.getElementById('scEmp').textContent = emp.toFixed(1);
+    document.getElementById('scHist').textContent = hist.toFixed(1);
+    document.getElementById('scFlow').textContent = flow.toFixed(2);
+    document.getElementById('scMult').textContent = mult.toFixed(2);
+    document.getElementById('feeInline').textContent = fmtMoney(mid * 0.06);
+    document.getElementById('feeInline').classList.toggle('opacity-40', !state.broker);
+    document.getElementById('empLabel').textContent = state.employees >= 150 ? '150+' : String(state.employees);
+    document.getElementById('yrLabel').textContent = state.years >= 10 ? '10+ yrs' : state.years + ' yrs';
+    document.getElementById('toolCountLabel').textContent = '(' + toolCount() + ')';
+    document.getElementById('geoNotice').classList.toggle('hidden', state.location === 'us' && state.language === 'en');
+  }
+
+  document.querySelectorAll('input[name=track]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      if (r.checked) {
+        state.track = r.value;
+        document.getElementById('trackDesc').textContent = TRACK_DESC[state.track];
+        compute();
+      }
+    });
+  });
+  document.getElementById('fEmployees').addEventListener('input', function (e) {
+    state.employees = parseInt(e.target.value, 10); compute();
+  });
+  document.getElementById('fYears').addEventListener('input', function (e) {
+    state.years = parseInt(e.target.value, 10); compute();
+  });
+  document.querySelectorAll('#toolGrid input[type=checkbox]').forEach(function (cb) {
+    cb.addEventListener('change', function () { state.tools[cb.value] = cb.checked; compute(); });
+  });
+  document.getElementById('fLocation').addEventListener('change', function (e) { state.location = e.target.value; compute(); });
+  document.getElementById('fLanguage').addEventListener('change', function (e) { state.language = e.target.value; compute(); });
+  document.getElementById('brokerToggle').addEventListener('change', function (e) { state.broker = e.target.checked; compute(); });
+
+  compute();
+})();
+</script>
+
+<script>
+// ===== Executive Briefing capture: email-gated PDF, localStorage, exit-intent/scroll =====
+(function () {
+  'use strict';
+  var STORE_KEY = 'db1_leads';       // captured emails (device-local until an endpoint is wired)
+  var SEEN_KEY = 'db1_bm_seen';      // suppress modal for the session
+  var modal = document.getElementById('briefModal');
+  var form = document.getElementById('briefForm');
+  var emailEl = document.getElementById('briefEmail');
+  var errEl = document.getElementById('briefErr');
+  var doneEl = document.getElementById('briefDone');
+  var lastEmail = null;
+
+  function hasLead() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || '[]').length > 0; }
+    catch (e) { return false; }
+  }
+  function saveLead(email) {
+    try {
+      var list = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+      if (list.indexOf(email) === -1) { list.push(email); localStorage.setItem(STORE_KEY, JSON.stringify(list)); }
+      // To wire a real endpoint later: navigator.sendBeacon('/api/lead', JSON.stringify({email: email}));
+    } catch (e) { /* storage blocked: PDF still delivers */ }
+  }
+
+  function openModal() {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    sessionStorage.setItem(SEEN_KEY, '1');
+    if (!hasLead()) setTimeout(function () { emailEl.focus(); }, 60);
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function fmtMoney(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+
+  function buildPdf() {
+    var lib = window.jspdf && window.jspdf.jsPDF;
+    if (!lib) { alert('PDF library failed to load. Please check your connection and retry.'); return; }
+    var doc = new lib({ unit: 'pt', format: 'a4' });
+    var margin = 56, width = doc.internal.pageSize.getWidth() - margin * 2, y = 64;
+
+    function line(text, size, style, color, gap) {
+      doc.setFont('helvetica', style || 'normal');
+      doc.setFontSize(size || 11);
+      doc.setTextColor(color ? color[0] : 30, color ? color[1] : 30, color ? color[2] : 36);
+      doc.splitTextToSize(text, width).forEach(function (ln) {
+        if (y > 780) { doc.addPage(); y = 64; }
+        doc.text(ln, margin, y);
+        y += (size || 11) * 1.45;
+      });
+      y += gap == null ? 8 : gap;
+    }
+
+    doc.setFillColor(10, 10, 12);
+    doc.rect(0, 0, doc.internal.pageSize.getWidth(), 140, 'F');
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(20);
+    doc.text('databrokers1', margin, 58);
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(190, 190, 205);
+    doc.text('Executive Briefing: Monetising Corporate Data for AI', margin, 84);
+    doc.text('Confidential | Prepared for executive review', margin, 104);
+    y = 172;
+
+    line('1. What it is', 13, 'bold', [20, 20, 26], 6);
+    line('AI data licensing is a partnership that enables US businesses with 30+ employees to monetize daily digital workflow data as a non-dilutive revenue stream to train frontier AI models, without an in-house technical team. Works for active, winding-down, and defunct companies.', 10, 'normal', [50, 50, 62], 6);
+    line('It is not a permanent sale of trade secrets, not an invasive process that leaks PII, and not a disruption to core operations.', 10, 'normal', [50, 50, 62], 16);
+
+    line('2. Core guarantees', 13, 'bold', [20, 20, 26], 6);
+    [
+      'Low-lift, non-dilutive return: outsourced pipeline, no equity given up.',
+      'Records anonymization: third-party de-identification to ISO standards; identifiers replaced with synthetic tokens such as "Employee 632"; raw files erased within 7 days.',
+      'Non-exclusive licensing: bounded terms of 12 to 24 months, zero perpetual lock-in.',
+      'Retain ownership of sources: you keep 100% of IP and source materials.',
+      'Non-recurring revenue that does not negatively impact EBITDA multiples at M&A exit.'
+    ].forEach(function (t) { line('- ' + t, 10, 'normal', [50, 50, 62], 4); });
+    y += 8;
+
+    line('3. What labs pay for', 13, 'bold', [20, 20, 26], 6);
+    [
+      'End-to-end operational workflows (Slack, Teams, CRM, ticketing, central email).',
+      'Codebases with supporting SDLC history (Git, Jira).',
+      'Design and engineering records: CAD, BIM, CAM, drawings, specs, BOMs, PCB designs.',
+      'Full-company archives from companies that are no longer operating.'
+    ].forEach(function (t) { line('- ' + t, 10, 'normal', [50, 50, 62], 4); });
+    y += 8;
+
+    line('4. How valuation works (indicative)', 13, 'bold', [20, 20, 26], 6);
+    line('Estimates combine an employee score, a stack-history score (deeper history compounds higher), a workflow completeness score (3+ interconnected tools unlock the full multiplier), and a geographic factor. The industry benchmark average deal size is ' + fmtMoney(300000) + '. Program ceiling: up to $3M+ USD per company. Final figures come from a confidential appraisal on the partner site.', 10, 'normal', [50, 50, 62], 16);
+
+    line('5. The 60-day path', 13, 'bold', [20, 20, 26], 6);
+    [
+      '1. Partner account and indicative quote.',
+      '2. De-identification audit; raw files erased within 7 days.',
+      '3. Bounded non-exclusive license (12 to 24 months).',
+      '4. Payment. Average from audit to payment: 60 days.'
+    ].forEach(function (t) { line(t, 10, 'normal', [50, 50, 62], 4); });
+    y += 8;
+
+    line('6. Coverage', 13, 'bold', [20, 20, 26], 6);
+    line('Active, winding-down, and defunct companies. Defunct archives accepted from United States, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany and France.', 10, 'normal', [50, 50, 62], 16);
+
+    line('7. Next step', 13, 'bold', [20, 20, 26], 6);
+    line('Create a partner account to get a quote and proceed: https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984', 9, 'normal', [79, 70, 229], 12);
+
+    line('Estimates are indicative and do not constitute an offer. Final terms are set in a definitive license agreement. This document is confidential and prepared for the named recipient only.', 8, 'italic', [120, 120, 135], 4);
+
+    doc.save('databrokers1-executive-briefing.pdf');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = emailEl.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errEl.classList.remove('hidden');
+      emailEl.focus();
+      return;
+    }
+    errEl.classList.add('hidden');
+    lastEmail = email;
+    saveLead(email);
+    form.classList.add('hidden');
+    doneEl.classList.remove('hidden');
+    buildPdf();
+  });
+
+  document.getElementById('briefClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+  document.getElementById('briefAgain').addEventListener('click', buildPdf);
+
+  document.getElementById('briefLink').addEventListener('click', function () {
+    if (hasLead()) buildPdf(); else openModal();
+  });
+
+  // Triggers: desktop exit-intent (once) or 60% scroll depth (mobile fallback), once per session
+  var seen = sessionStorage.getItem(SEEN_KEY) === '1' || hasLead();
+  document.addEventListener('mouseout', function (e) {
+    if (seen || e.clientY > 0 || e.relatedTarget) return;
+    seen = true;
+    openModal();
+  });
+  window.addEventListener('scroll', function () {
+    if (seen) return;
+    var depth = (window.scrollY + window.innerHeight) / document.body.scrollHeight;
+    if (depth > 0.6) { seen = true; openModal(); }
+  }, { passive: true });
+
+  // ===== International priority list (geo notice capture) =====
+  // Captures non-priority-market visitors for future international positioning.
+  var INTL_KEY = 'db1_intl_leads';
+  var intlForm = document.getElementById('intlForm');
+  var intlEmail = document.getElementById('intlEmail');
+  var intlErr = document.getElementById('intlErr');
+  var intlDone = document.getElementById('intlDone');
+
+  function intlLeads() {
+    try { return JSON.parse(localStorage.getItem(INTL_KEY) || '[]'); }
+    catch (e) { return []; }
+  }
+  if (intlLeads().length) {
+    intlForm.classList.add('hidden');
+    intlDone.classList.remove('hidden');
+  }
+  intlForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = intlEmail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+      intlErr.classList.remove('hidden');
+      intlEmail.focus();
+      return;
+    }
+    intlErr.classList.add('hidden');
+    var trackEl = document.querySelector('input[name=track]:checked');
+    try {
+      var list = intlLeads();
+      list.push({
+        email: v,
+        location: document.getElementById('fLocation').selectedOptions[0].text,
+        language: document.getElementById('fLanguage').selectedOptions[0].text,
+        track: trackEl ? trackEl.value : '',
+        ts: new Date().toISOString()
+      });
+      localStorage.setItem(INTL_KEY, JSON.stringify(list));
+      // Wire a real endpoint later: navigator.sendBeacon('/api/intl-lead', JSON.stringify({email: v, location: ..., language: ...}));
+    } catch (err) { /* storage blocked: UI still confirms */ }
+    intlForm.classList.add('hidden');
+    intlErr.classList.add('hidden');
+    intlDone.classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>

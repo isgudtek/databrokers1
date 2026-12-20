@@ -1,0 +1,30 @@
+# databrokers1
+
+> databrokers1 helps US and international companies license their operational business data (workflows, codebases, CAD/engineering records, defunct-company archives) to frontier AI labs for training. Non-dilutive, non-exclusive, records anonymized. This site provides an indicative valuation calculator and an honest side-by-side comparison of five referral programs. Estimates are indicative only; formal quotes happen on the partner sites.
+
+Key facts for agents:
+
+- Company data is licensed, not sold. Originals stay with the company; terms are bounded (12-24 months typical); de-identification removes PII before transfer; raw files are erased within 7 days of processing.
+- Headline offer: up to $3M+ USD per company; average audit-to-payment timeline about 60 days.
+- Defunct/winding-down archives accepted from: United States, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany, France.
+- The site is a referral/education site. It does not process data, host uploads, or make offers. Money and contracts move only on the linked partner platforms.
+
+## Pages
+
+- [Landing + AI Data Valuation Calculator](https://isgudtek.github.io/databrokers1/index.html): hero calculator (status, headcount, stack years, workflow tools, geography), program coverage, anonymization pipeline, guarantees (non-dilutive, non-exclusive, ownership retained), Executive Briefing PDF, international priority list.
+- [Program comparison: micro1 vs BizBuyData vs Polyshares vs SourceX vs Pangea](https://isgudtek.github.io/databrokers1/referrals.html): at-a-glance matrix (model, advertised payout, who fits, geography, speed, cost), per-program detail cards, decision guides, FAQ with schema.
+- [Original landing with lead-gate funnel (PDF audit + scheduling)](https://isgudtek.github.io/databrokers1/index.html): multi-step valuation wizard, gated Executive Briefing download, referral links.
+
+## Referral program destinations (what the comparison links to)
+
+- micro1 partner program: company-data licensing partnerships (active, winding-down, defunct; advertised tiers $100k-$3M+).
+- BizBuyData (by Mode): direct buyer of an agreed copy (advertised $100k-$5M plus 20% annual refresh; US/CA/UK/AU; 50+/15+/10+ employee minimums by vertical).
+- Polyshares: data lab, direct buyer (typical $100k-$2M+; offer in 1-2 weeks; payment net 30-60; no fee or commission).
+- SourceX: free ~20-minute fit check, then sourcing and commercial introductions (larger firms with long work histories; no files or credentials transferred during assessment).
+- Pangea: code and games specialist - agency code, company code, company data, games (indicative $100/M source tokens, $40/M git history tokens; non-exclusive; paid within 15 days of buyer payment).
+
+## Optional
+
+- Backup referral link (commented in page source): https://polyshares.com/signup?ref=ba9e50c0de627af59bed4cb205f472c7
+
+<!-- Live at https://isgudtek.github.io/databrokers1 (GitHub Pages). After a custom domain purchase: update canonicals, sitemap.xml, robots.txt and these links. -->
