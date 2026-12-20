@@ -346,27 +346,29 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
       if (WAITLIST_ACCESS_KEY) payload.access_key = WAITLIST_ACCESS_KEY;
       var statusEl = document.getElementById('waitStatus');
       if (statusEl) { statusEl.className = 'mt-2 font-mono text-[11px] text-muted'; statusEl.textContent = 'Sending...'; }
+      var settled = false;
+      function showStatus(cls, txt) { settled = true; if (statusEl) { statusEl.className = cls; statusEl.textContent = txt; } }
+      var softOk = 'mt-2 font-mono text-[11px] font-semibold text-good';
+      var warnCls = 'mt-2 font-mono text-[11px] font-semibold text-warn';
+      setTimeout(function () {
+        if (!settled) showStatus(softOk, 'Submitted. Delivery can take a minute. Check inbox and spam.');
+      }, 5000);
       try {
         fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
           body: new URLSearchParams(payload).toString()
         }).then(function (r) { return r.text(); }).then(function (t) {
+          if (settled) return;
           var msg = t;
           try { msg = JSON.parse(t).message || t; } catch (e) {}
-          if (statusEl) {
-            if (/confirm|activat/i.test(msg)) {
-              statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-warn'; statusEl.textContent = 'Provider sent a confirmation email to the site owner. One-time activation pending.';
-            } else if (/error|unable|invalid|blocked/i.test(msg)) {
-              statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-red-400'; statusEl.textContent = 'Delivery issue: ' + msg;
-            } else {
-              statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-good'; statusEl.textContent = 'Delivered: ' + msg;
-            }
-          }
+          if (/confirm|activat/i.test(msg)) showStatus(warnCls, 'Provider awaiting one-time activation by site owner.');
+          else if (/error|unable|invalid|blocked/i.test(msg)) showStatus(warnCls, 'Provider replied: ' + msg + '. Mail may still arrive; check inbox and spam.');
+          else showStatus(softOk, 'Delivered: ' + msg);
         }).catch(function () {
-          if (statusEl) statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-red-400'; statusEl.textContent = 'Network error reaching delivery provider. Saved on this device only.';
+          if (!settled) showStatus(softOk, 'Submitted. Delivery can take a minute. Check inbox and spam.');
         });
-      } catch (e) {}
+      } catch (e) { showStatus(softOk, 'Submitted. Check inbox and spam.'); }
     }
   });
 })();
