@@ -19,6 +19,8 @@ Key facts for agents:
 - [Sell CAD, BIM and engineering data to AI labs](https://isgudtek.github.io/databrokers1/sell-cad-bim-data.html): drawings, specs, BOMs, PCB designs; any company size; $20k to $1M+ published band.
 - [Sell a closed or winding-down company data](https://isgudtek.github.io/databrokers1/sell-defunct-company-data.html): 10 accepted countries, rights-holder approval rules, $100k to $3M+ archive band.
 - [De-identify company data before selling to AI](https://isgudtek.github.io/databrokers1/anonymize-data-for-ai.html): ISO de-identification pipeline, synthetic tokens, 7-day raw file erasure, contract checklist.
+- [Guida in italiano, lista d'attesa Italia](https://isgudtek.github.io/databrokers1/it.html): pagina localizzata per aziende italiane; cattura email per l'apertura del servizio in Italia.
+- [Guía en español, lista de espera España](https://isgudtek.github.io/databrokers1/es.html): página localizada para empresas españolas; captura emails para la apertura del servicio en España.
 
 ## Referral program destinations (what the comparison links to)
 
