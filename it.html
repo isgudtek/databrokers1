@@ -342,9 +342,10 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
     doneEl.classList.remove('hidden');
 
     if (WAITLIST_ENDPOINT) {
-      var payload = { email: v, _subject: 'databrokers1 waitlist lead', locale: 'it_IT', page: 'https://isgudtek.github.io/databrokers1/it.html', ts: new Date().toISOString() };
+      var payload = { email: v, _subject: 'databrokers1 waitlist lead', message: 'Nuova iscrizione lista d\'attesa dalla pagina it.html', locale: 'it_IT', page: 'https://isgudtek.github.io/databrokers1/it.html', ts: new Date().toISOString() };
       if (WAITLIST_ACCESS_KEY) payload.access_key = WAITLIST_ACCESS_KEY;
       var statusEl = document.getElementById('waitStatus');
+      if (statusEl) { statusEl.className = 'mt-2 font-mono text-[11px] text-muted'; statusEl.textContent = 'Sending...'; }
       try {
         fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
@@ -355,15 +356,15 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
           try { msg = JSON.parse(t).message || t; } catch (e) {}
           if (statusEl) {
             if (/confirm|activat/i.test(msg)) {
-              statusEl.textContent = 'Provider sent a confirmation email to the site owner. One-time activation pending.';
+              statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-warn'; statusEl.textContent = 'Provider sent a confirmation email to the site owner. One-time activation pending.';
             } else if (/error|unable|invalid|blocked/i.test(msg)) {
-              statusEl.textContent = 'Delivery issue: ' + msg;
+              statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-red-400'; statusEl.textContent = 'Delivery issue: ' + msg;
             } else {
-              statusEl.textContent = 'Delivered: ' + msg;
+              statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-good'; statusEl.textContent = 'Delivered: ' + msg;
             }
           }
         }).catch(function () {
-          if (statusEl) statusEl.textContent = 'Network error reaching delivery provider. Saved on this device only.';
+          if (statusEl) statusEl.className = 'mt-2 font-mono text-[11px] font-semibold text-red-400'; statusEl.textContent = 'Network error reaching delivery provider. Saved on this device only.';
         });
       } catch (e) {}
     }
