@@ -349,8 +349,8 @@ var WAITLIST_KEY = 'db1_waitlist_es_ES';
       try {
         fetch(WAITLIST_ENDPOINT, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' },
+          body: new URLSearchParams(payload).toString()
         }).then(function (r) { return r.text(); }).then(function (t) {
           var msg = t;
           try { msg = JSON.parse(t).message || t; } catch (e) {}
