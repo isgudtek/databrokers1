@@ -1,51 +1,67 @@
-# databrokers1 - AI crawler friendly robots.txt
+# databrokers1 - fully open robots.txt
+# Every bot welcome. Nothing disallowed.
 # https://www.robotstxt.org/robotstxt.html
 
 User-agent: *
 Allow: /
+Disallow:
 
 # --- AI / LLM crawlers: explicitly welcome ---
 User-agent: GPTBot
 Allow: /
+Disallow:
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow:
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow:
 
 User-agent: ClaudeBot
 Allow: /
+Disallow:
 
 User-agent: Claude-User
 Allow: /
+Disallow:
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow:
 
 User-agent: PerplexityBot
 Allow: /
+Disallow:
 
 User-agent: Perplexity-User
 Allow: /
+Disallow:
 
 User-agent: Google-Extended
 Allow: /
+Disallow:
 
 User-agent: CCBot
 Allow: /
+Disallow:
 
 User-agent: Bytespider
 Allow: /
+Disallow:
 
 User-agent: MistralAI-User
 Allow: /
+Disallow:
 
 User-agent: Amazonbot
 Allow: /
+Disallow:
 
 User-agent: cohere-ai
 Allow: /
+Disallow:
 
-# --- Sitemap (uncomment and set the real domain after purchase) ---
+# Public files: /llms.txt /robots.txt /sitemap.xml /humans.txt /404.html
 Sitemap: https://isgudtek.github.io/databrokers1/sitemap.xml
