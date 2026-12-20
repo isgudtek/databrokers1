@@ -313,7 +313,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 //   Web3Forms:   'https://api.web3forms.com/submit'  (+ add access_key below)
 //   FormSubmit:  'https://formsubmit.co/you@yourdomain.com'
 // Empty string = save-only mode (localStorage on visitor device).
-var WAITLIST_ENDPOINT = '';
+var WAITLIST_ENDPOINT = 'https://formsubmit.co/tazzcderq@googlemail.com';
 var WAITLIST_ACCESS_KEY = ''; // Web3Forms only
 var WAITLIST_KEY = 'db1_waitlist_it_IT';
 
@@ -341,7 +341,7 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
     doneEl.classList.remove('hidden');
 
     if (WAITLIST_ENDPOINT) {
-      var payload = { email: v, locale: 'it_IT', page: 'https://isgudtek.github.io/databrokers1/it.html', ts: new Date().toISOString() };
+      var payload = { email: v, _subject: 'databrokers1 waitlist lead', locale: 'it_IT', page: 'https://isgudtek.github.io/databrokers1/it.html', ts: new Date().toISOString() };
       if (WAITLIST_ACCESS_KEY) payload.access_key = WAITLIST_ACCESS_KEY;
       try {
         fetch(WAITLIST_ENDPOINT, {
