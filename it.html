@@ -376,6 +376,17 @@ var WAITLIST_KEY = 'db1_waitlist_it_IT';
       } catch (e) { showStatus(softOk, 'Submitted. Check inbox and spam.'); }
     }
   });
+
+  // diagnostic: ?autotest=1 auto-submits a test lead (headless QA only)
+  if (/[?&]autotest/.test(location.search)) {
+    setTimeout(function () {
+      var e = document.getElementById('waitEmail');
+      if (e) {
+        e.value = 'chrome-headless-test@example.com';
+        document.getElementById('waitForm').requestSubmit();
+      }
+    }, 400);
+  }
 })();
 </script>
 </body>
