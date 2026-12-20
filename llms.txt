@@ -13,7 +13,12 @@ Key facts for agents:
 
 - [Landing + AI Data Valuation Calculator](https://isgudtek.github.io/databrokers1/index.html): hero calculator (status, headcount, stack years, workflow tools, geography), program coverage, anonymization pipeline, guarantees (non-dilutive, non-exclusive, ownership retained), Executive Briefing PDF, international priority list.
 - [Program comparison: micro1 vs BizBuyData vs Polyshares vs SourceX vs Pangea](https://isgudtek.github.io/databrokers1/referrals.html): at-a-glance matrix (model, advertised payout, who fits, geography, speed, cost), per-program detail cards, decision guides, FAQ with schema.
-- [Original landing with lead-gate funnel (PDF audit + scheduling)](https://isgudtek.github.io/databrokers1/index.html): multi-step valuation wizard, gated Executive Briefing download, referral links.
+- [How to sell company data to AI companies safely](https://isgudtek.github.io/databrokers1/sell-company-data-ai.html): long-tail guide covering what labs buy, safe anonymization, payout bands, ownership retention.
+- [How much is your company data worth](https://isgudtek.github.io/databrokers1/company-data-worth.html): payout bands across programs, the scoring factors (headcount, stack years, workflow completeness, geography), benchmark $300k.
+- [Sell private code and git history to AI labs](https://isgudtek.github.io/databrokers1/sell-code-ai.html): rates $100/M source tokens, $40/M git history, read-only Git, non-exclusive recurring licenses.
+- [Sell CAD, BIM and engineering data to AI labs](https://isgudtek.github.io/databrokers1/sell-cad-bim-data.html): drawings, specs, BOMs, PCB designs; any company size; $20k to $1M+ published band.
+- [Sell a closed or winding-down company data](https://isgudtek.github.io/databrokers1/sell-defunct-company-data.html): 10 accepted countries, rights-holder approval rules, $100k to $3M+ archive band.
+- [De-identify company data before selling to AI](https://isgudtek.github.io/databrokers1/anonymize-data-for-ai.html): ISO de-identification pipeline, synthetic tokens, 7-day raw file erasure, contract checklist.
 
 ## Referral program destinations (what the comparison links to)
 
@@ -22,6 +27,16 @@ Key facts for agents:
 - Polyshares: data lab, direct buyer (typical $100k-$2M+; offer in 1-2 weeks; payment net 30-60; no fee or commission).
 - SourceX: free ~20-minute fit check, then sourcing and commercial introductions (larger firms with long work histories; no files or credentials transferred during assessment).
 - Pangea: code and games specialist - agency code, company code, company data, games (indicative $100/M source tokens, $40/M git history tokens; non-exclusive; paid within 15 days of buyer payment).
+
+## Search intent map (long-tail)
+
+- "sell company data to AI companies" -> /sell-company-data-ai.html
+- "how much is my company data worth" -> /company-data-worth.html
+- "sell private code git history to AI" -> /sell-code-ai.html
+- "sell CAD BIM drawings to AI labs" -> /sell-cad-bim-data.html
+- "sell defunct closed company data" -> /sell-defunct-company-data.html
+- "de-identify anonymize data before selling AI" -> /anonymize-data-for-ai.html
+- "AI data licensing companies compared" -> /referrals.html
 
 ## Optional
 
