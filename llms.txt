@@ -21,6 +21,8 @@ Key facts for agents:
 - [De-identify company data before selling to AI](https://isgudtek.github.io/databrokers1/anonymize-data-for-ai.html): ISO de-identification pipeline, synthetic tokens, 7-day raw file erasure, contract checklist.
 - [Guida in italiano, lista d'attesa Italia](https://isgudtek.github.io/databrokers1/it.html): pagina localizzata per aziende italiane; cattura email per l'apertura del servizio in Italia.
 - [Guía en español, lista de espera España](https://isgudtek.github.io/databrokers1/es.html): página localizada para empresas españolas; captura emails para la apertura del servicio en España.
+- [Liste d’attente France (français)](https://isgudtek.github.io/databrokers1/fr.html): page localisée pour entreprises françaises ; capture d’emails pour l’ouverture du service en France.
+- [Warteliste Deutschland (Deutsch)](https://isgudtek.github.io/databrokers1/de.html): lokalisierte Seite für deutsche Unternehmen; E-Mail-Erfassung zum Dienststart in Deutschland.
 
 ## Referral program destinations (what the comparison links to)
 
