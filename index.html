@@ -69,7 +69,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script>
 tailwind.config = {
   theme: {
@@ -601,7 +600,7 @@ tailwind.config = {
         <a href="fr.html" class="hover:text-white">Fran&ccedil;ais</a>
         <a href="de.html" class="hover:text-white">Deutsch</a>
         <a href="ja.html" class="hover:text-white">日本語</a>
-        <button type="button" id="briefLink" class="text-[12px] text-muted transition hover:text-white">Executive Briefing (PDF)</button>
+        <button type="button" id="briefLink" class="text-[12px] text-muted transition hover:text-white">Guide (PDF)</button>
         <a href="https://polyshares.com/signup?ref=79d8d9e1c1e01ca16357eef8f5e16d8e" target="_blank" rel="noopener" class="hover:text-white">Referral program</a>
         <a href="https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984&utm_source=referral&utm_medium=share&utm_campaign=job_referral" target="_blank" rel="noopener" class="hover:text-white">Partner signup</a>
       </div>
@@ -720,9 +719,9 @@ tailwind.config = {
         <i class="ph ph-x"></i>
       </button>
     </div>
-    <h2 id="briefTitle" class="mt-2 text-lg font-extrabold tracking-tight text-white">Executive Briefing: Monetising Corporate Data for AI</h2>
+    <h2 id="briefTitle" class="mt-2 text-lg font-extrabold tracking-tight text-white">Monetizing Enterprise Data for Artificial Intelligence</h2>
     <p class="mt-2 text-[13px] leading-relaxed text-muted">
-      What frontier labs buy, how records are anonymized, how valuation works, and the 60-day path from audit to payment. Two pages, no fluff.
+      The official databrokers1 briefing: market valuation dynamics, de-identification protocol, licensing ranges and the 60-day path from audit to payment. Three pages, no fluff.
     </p>
 
     <form id="briefForm" class="mt-5" novalidate>
@@ -733,7 +732,7 @@ tailwind.config = {
         <span id="briefErr" class="mt-1.5 hidden block text-[12px] text-red-400">Enter a valid work email address.</span>
       </label>
       <button type="submit" class="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white shadow-[0_0_0_1px_rgba(129,140,248,.4)] transition hover:bg-indigo-400 active:scale-[.98]">
-        <i class="ph ph-file-pdf"></i> Get the Executive Briefing
+        <i class="ph ph-file-pdf"></i> Download the Guide (PDF)
       </button>
       <p class="mt-3 text-[11px] leading-relaxed text-muted">
         Instant download. Email stored for program follow-up only. No spam, no resale of your details.
@@ -894,81 +893,13 @@ tailwind.config = {
 
   function fmtMoney(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
 
-  function buildPdf() {
-    var lib = window.jspdf && window.jspdf.jsPDF;
-    if (!lib) { alert('PDF library failed to load. Please check your connection and retry.'); return; }
-    var doc = new lib({ unit: 'pt', format: 'a4' });
-    var margin = 56, width = doc.internal.pageSize.getWidth() - margin * 2, y = 64;
-
-    function line(text, size, style, color, gap) {
-      doc.setFont('helvetica', style || 'normal');
-      doc.setFontSize(size || 11);
-      doc.setTextColor(color ? color[0] : 30, color ? color[1] : 30, color ? color[2] : 36);
-      doc.splitTextToSize(text, width).forEach(function (ln) {
-        if (y > 780) { doc.addPage(); y = 64; }
-        doc.text(ln, margin, y);
-        y += (size || 11) * 1.45;
-      });
-      y += gap == null ? 8 : gap;
-    }
-
-    doc.setFillColor(10, 10, 12);
-    doc.rect(0, 0, doc.internal.pageSize.getWidth(), 140, 'F');
-    doc.setTextColor(255, 255, 255);
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(20);
-    doc.text('databrokers1', margin, 58);
-    doc.setFontSize(11);
-    doc.setFont('helvetica', 'normal');
-    doc.setTextColor(190, 190, 205);
-    doc.text('Executive Briefing: Monetising Corporate Data for AI', margin, 84);
-    doc.text('Confidential | Prepared for executive review', margin, 104);
-    y = 172;
-
-    line('1. What it is', 13, 'bold', [20, 20, 26], 6);
-    line('AI data licensing is a partnership that enables US businesses with 30+ employees to monetize daily digital workflow data as a non-dilutive revenue stream to train frontier AI models, without an in-house technical team. Works for active, winding-down, and defunct companies.', 10, 'normal', [50, 50, 62], 6);
-    line('It is not a permanent sale of trade secrets, not an invasive process that leaks PII, and not a disruption to core operations.', 10, 'normal', [50, 50, 62], 16);
-
-    line('2. Core guarantees', 13, 'bold', [20, 20, 26], 6);
-    [
-      'Low-lift, non-dilutive return: outsourced pipeline, no equity given up.',
-      'Records anonymization: third-party de-identification to ISO standards; identifiers replaced with synthetic tokens such as "Employee 632"; raw files erased within 7 days.',
-      'Non-exclusive licensing: bounded terms of 12 to 24 months, zero perpetual lock-in.',
-      'Retain ownership of sources: you keep 100% of IP and source materials.',
-      'Non-recurring revenue that does not negatively impact EBITDA multiples at M&A exit.'
-    ].forEach(function (t) { line('- ' + t, 10, 'normal', [50, 50, 62], 4); });
-    y += 8;
-
-    line('3. What labs pay for', 13, 'bold', [20, 20, 26], 6);
-    [
-      'End-to-end operational workflows (Slack, Teams, CRM, ticketing, central email).',
-      'Codebases with supporting SDLC history (Git, Jira).',
-      'Design and engineering records: CAD, BIM, CAM, drawings, specs, BOMs, PCB designs.',
-      'Full-company archives from companies that are no longer operating.'
-    ].forEach(function (t) { line('- ' + t, 10, 'normal', [50, 50, 62], 4); });
-    y += 8;
-
-    line('4. How valuation works (indicative)', 13, 'bold', [20, 20, 26], 6);
-    line('Estimates combine an employee score, a stack-history score (deeper history compounds higher), a workflow completeness score (3+ interconnected tools unlock the full multiplier), and a geographic factor. The industry benchmark average deal size is ' + fmtMoney(300000) + '. Program ceiling: up to $3M+ USD per company. Final figures come from a confidential appraisal on the partner site.', 10, 'normal', [50, 50, 62], 16);
-
-    line('5. The 60-day path', 13, 'bold', [20, 20, 26], 6);
-    [
-      '1. Partner account and indicative quote.',
-      '2. De-identification audit; raw files erased within 7 days.',
-      '3. Bounded non-exclusive license (12 to 24 months).',
-      '4. Payment. Average from audit to payment: 60 days.'
-    ].forEach(function (t) { line(t, 10, 'normal', [50, 50, 62], 4); });
-    y += 8;
-
-    line('6. Coverage', 13, 'bold', [20, 20, 26], 6);
-    line('Active, winding-down, and defunct companies. Defunct archives accepted from United States, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany and France.', 10, 'normal', [50, 50, 62], 16);
-
-    line('7. Next step', 13, 'bold', [20, 20, 26], 6);
-    line('Create a partner account to get a quote and proceed: https://company.micro1.ai/register/?referralCode=a7d4d7e6-57c8-4769-a0f8-1355bb8e6984', 9, 'normal', [79, 70, 229], 12);
-
-    line('Estimates are indicative and do not constitute an offer. Final terms are set in a definitive license agreement. This document is confidential and prepared for the named recipient only.', 8, 'italic', [120, 120, 135], 4);
-
-    doc.save('databrokers1-executive-briefing.pdf');
+  function downloadPdf() {
+    var a = document.createElement('a');
+    a.href = 'assets/corporate-ai-data-monetization-guide.pdf';
+    a.download = 'databrokers1-monetizing-enterprise-data-for-ai.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
 
   form.addEventListener('submit', function (e) {
@@ -984,16 +915,16 @@ tailwind.config = {
     saveLead(email);
     form.classList.add('hidden');
     doneEl.classList.remove('hidden');
-    buildPdf();
+    downloadPdf();
   });
 
   document.getElementById('briefClose').addEventListener('click', closeModal);
   modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
-  document.getElementById('briefAgain').addEventListener('click', buildPdf);
+  document.getElementById('briefAgain').addEventListener('click', downloadPdf);
 
   document.getElementById('briefLink').addEventListener('click', function () {
-    if (hasLead()) buildPdf(); else openModal();
+    if (hasLead()) downloadPdf(); else openModal();
   });
 
   // Triggers: desktop exit-intent (once) or 60% scroll depth (mobile fallback), once per session
