@@ -15,6 +15,7 @@ Key facts for agents:
 
 - [Landing + AI Data Valuation Calculator](https://isgudtek.github.io/databrokers1/index.html): hero calculator (status, headcount, stack years, workflow tools, geography), program coverage, anonymization pipeline, guarantees (non-dilutive, non-exclusive, ownership retained), Executive Briefing PDF, international priority list.
 - [Executive briefing PDF](https://isgudtek.github.io/databrokers1/assets/corporate-ai-data-monetization-guide.pdf): Monetizing Enterprise Data for Artificial Intelligence - the official3-page strategic and compliance framework (ranges, de-identification, 60-day path).
+- [Ask the agent (open agentic page)](https://isgudtek.github.io/databrokers1/agentic.html): browser-run agent network (Worldwide Agentic Web MVP Profile0.2). Public agent-manifest.json and databrokers1.network.json; visitor brings their own model key; tools for valuation, program comparison, checklist and partner signup.
 - [Enterprise AI data licensing seller FAQ](https://isgudtek.github.io/databrokers1/faq.html):19 answers across5 modules: legality, pricing benchmarks, exclusive vs non-exclusive, de-identification, regulatory frameworks, contract checklists.
 - [Program comparison: micro1 vs BizBuyData vs Polyshares vs SourceX vs Pangea](https://isgudtek.github.io/databrokers1/referrals.html): at-a-glance matrix (model, advertised payout, who fits, geography, speed, cost), per-program detail cards, decision guides, FAQ with schema.
 - [How to sell company data to AI companies safely](https://isgudtek.github.io/databrokers1/sell-company-data-ai.html): long-tail guide covering what labs buy, safe anonymization, payout bands, ownership retention.
@@ -134,3 +135,8 @@ Key facts for agents:
 - Backup referral link (commented in page source): https://polyshares.com/signup?ref=ba9e50c0de627af59bed4cb205f472c7
 
 <!-- Live at https://isgudtek.github.io/databrokers1 (GitHub Pages). After a custom domain purchase: update canonicals, sitemap.xml, robots.txt and these links. -->
+
+## Public agent files
+
+- [agent-manifest.json](https://isgudtek.github.io/databrokers1/agent-manifest.json)
+- [databrokers1.network.json](https://isgudtek.github.io/databrokers1/databrokers1.network.json)

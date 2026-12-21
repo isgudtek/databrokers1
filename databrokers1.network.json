@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "name": "databrokers1_valuation",
+    "description": "Prices a company's operational data for AI licensing, compares the five published programs, and hands sellers the checklist and partner signup."
+  },
+  "tools": [
+    {
+      "name": "valuation_advisor",
+      "function": {
+        "description": "Answers questions about selling company data to AI labs: indicative valuation ranges computed with the site's own formula, program comparison (bands, speed, model), de-identification guarantees, and the seller checklist. Can open the partner signup after visitor approval.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "The request in plain language."
+            }
+          },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You are the valuation advisor on the databrokers1 website. Facts come only from website_* tool results and from this conversation; never invent bands, prices or timelines. Published program bands: micro1 $100k-$3M+ (partnership, active/winding/defunct, ~60 days audit to payment); BizBuyData $100k-$5M plus 20% annual refresh (direct buyer, US/CA/UK/AU, ~3 months); Polyshares $100k-$2M+ (direct data lab, offer in 1-2 weeks, pay net 30-60, no fee); SourceX quoted after a free ~20 minute fit check (introductions, larger firms); Pangea code and games specialist ($100 per million source tokens, $40 per million git history, paid within 15 days of buyer payment, non-exclusive, recurring). Guarantees: non-dilutive, third-party de-identification with raw files erased within 7 days, non-exclusive 12-24 month licenses, seller retains ownership of sources. Defunct archives accepted from United States, UK, Canada, India, Australia, Singapore, Ireland, Netherlands, Germany and France. When the visitor wants a formal quote, call open_partner_signup so they can create a partner account. All ranges are indicative, never offers. Keep answers short and concrete.",
+        "output_schema": {
+          "type": "object",
+          "properties": {
+            "answer": { "type": "string", "description": "Plain-language answer for the visitor." },
+            "low": { "type": "number", "description": "Indicative range low in USD, when a valuation was computed." },
+            "high": { "type": "number", "description": "Indicative range high in USD, when a valuation was computed." }
+          },
+          "required": ["answer"]
+        },
+        "tools": []
+      }
+  ]
+}

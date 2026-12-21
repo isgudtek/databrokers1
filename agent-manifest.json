@@ -1,0 +1,101 @@
+{
+  "name": "databrokers1",
+  "version": "1.0.0",
+  "description": "Institutional AI data licensing portal. Its valuation advisor estimates what a company's operational data, codebases and engineering records are worth to frontier AI labs, explains the five licensing programs, and walks sellers through the de-identification and 60-day path. The visitor's browser runs the network on the visitor's own model key.",
+  "profile": "worldwide-agentic-web-mvp-0.2",
+  "networks": [
+    {
+      "name": "databrokers1_valuation",
+      "description": "Price a company's data, compare licensing programs, and retrieve the seller checklist.",
+      "front_man": "valuation_advisor",
+      "hocon": "databrokers1.network.json"
+    }
+  ],
+  "default_network": "databrokers1_valuation",
+  "capabilities": ["valuation", "licensing.programs", "licensing.checklist", "de-identification"],
+  "agents": [
+    {
+      "name": "valuation_advisor",
+      "role": "Grounded pricing and licensing advisor for company data sold to AI labs"
+    }
+  ],
+  "tools": [
+    {
+      "name": "calculate_valuation",
+      "effect": "read",
+      "rpc": true,
+      "title": "Estimate a data licensing range",
+      "description": "Runs the site's own valuation formula (employee score x stack-history score x workflow score x geography, anchored on the $300,000 benchmark) and returns an indicative low-high range in USD.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "employees": { "type": "integer", "minimum": 1, "maximum": 150, "description": "Full-time employees (150 = 150 or more)" },
+          "years_on_stack": { "type": "integer", "minimum": 1, "maximum": 10, "description": "Years on the same core software stack (10 = 10 or more)" },
+          "workflow_tools": { "type": "integer", "minimum": 0, "maximum": 7, "description": "Count of interconnected tools in use (Slack, Teams, CRM, ticketing, email, SDLC, CAD)" },
+          "location": { "type": "string", "enum": ["us", "uk_eu", "other"], "description": "us = US/North America, uk_eu = UK/EU/approved, other = international" },
+          "language": { "type": "string", "enum": ["en", "other"] },
+          "track": { "type": "string", "enum": ["active", "winding", "defunct"], "description": "Company status: active, winding down, or defunct company" }
+        }
+      }
+    },
+    {
+      "name": "get_program_comparison",
+      "effect": "read",
+      "rpc": true,
+      "title": "Compare the licensing programs",
+      "description": "Returns the five published licensing programs (micro1, BizBuyData, Polyshares, SourceX, Pangea) with advertised bands, speed and model.",
+      "input_schema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "get_seller_checklist",
+      "effect": "read",
+      "rpc": true,
+      "title": "Get the seller action checklist",
+      "description": "Returns the five-step seller checklist plus the four program guarantees (non-dilutive, anonymized, non-exclusive, ownership retained).",
+      "input_schema": { "type": "object", "properties": {} }
+    },
+    {
+      "name": "open_partner_signup",
+      "effect": "write",
+      "rpc": true,
+      "requires_approval": true,
+      "title": "Open the partner signup",
+      "description": "Opens the micro1 partner registration in a new tab so the visitor can get a formal quote. Requires visitor approval.",
+      "input_schema": { "type": "object", "properties": {} }
+    }
+  ],
+  "rpc": {
+    "transport": "window.postMessage",
+    "request": "OAW_RPC_REQUEST",
+    "response": "OAW_RPC_RESPONSE",
+    "event": "OAW_RPC_EVENT",
+    "methods": ["ping", "manifest", "getState", "run", "callTool"],
+    "trusted_origins": [],
+    "consent": "Every write still pauses for approval on this site."
+  },
+  "window_api": "window.OpenAgenticWeb",
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "llm": {
+    "providers": [
+      {
+        "id": "otari",
+        "label": "Mozilla Otari Gateway (BYOK)",
+        "base_url": "https://api.otari.ai/api/v1",
+        "eu_base_url": "https://eu.api.otari.ai/api/v1",
+        "model_format": "provider:model"
+      },
+      { "id": "nano", "label": "Gemini Nano (Chrome Prompt API)" },
+      { "id": "hybrid", "label": "Hybrid Auto: Nano local, Otari cloud fallback" },
+      { "id": "demo", "label": "Demo Mode (deterministic, no key)" }
+    ],
+    "note": "Visitors choose the provider. Keys stay in the visitor's browser on this origin. The site never pays for model calls."
+  },
+  "peer_policy": {
+    "mode": "open",
+    "inbound": "postMessage RPC with origin checks",
+    "outbound": "none"
+  }
+}
