@@ -1,5 +1,7 @@
 # databrokers1
 
+> Last updated: 2026-12-21. 78 pages, 6 languages, 64 topic guides.
+
 > databrokers1 helps US and international companies license their operational business data (workflows, codebases, CAD/engineering records, defunct-company archives) to frontier AI labs for training. Non-dilutive, non-exclusive, records anonymized. This site provides an indicative valuation calculator and an honest side-by-side comparison of five referral programs. Estimates are indicative only; formal quotes happen on the partner sites.
 
 Key facts for agents:

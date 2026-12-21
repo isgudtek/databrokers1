@@ -5,8 +5,11 @@
   Site: static HTML/Tailwind/vanilla JS - no trackers, no cookies, no accounts
 </organization>
 
+/* STATS */
+78 pages: main calculator + program comparison + 6 language waitlists (EN/IT/ES/FR/DE/JA) + 64 episode guides across 5 modules.
+
 /* THANKS */
-AI crawlers explicitly welcomed: GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, Bytespider, MistralAI-User, Amazonbot.
+AI crawlers explicitly welcomed: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User, Google-Extended, CCBot, Bytespider, MistralAI-User, Amazonbot, cohere-ai.
 
 /* SITE */
-Standards: semantic HTML5 landmarks, one h1 per page, WCAG AA contrast, prefers-reduced-motion respected, JSON-LD (Organization, WebSite, Service, Article, FAQPage), llms.txt for language models.
+Standards: semantic HTML5 landmarks, one h1 per page, WCAG AA contrast, prefers-reduced-motion respected, JSON-LD (Organization, WebSite, Service, Article, FAQPage, BreadcrumbList), llms.txt for language models, sitemap.xml with lastmod, IndexNow + Brave Search submissions.
