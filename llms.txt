@@ -23,6 +23,7 @@ Key facts for agents:
 - [Guía en español, lista de espera España](https://isgudtek.github.io/databrokers1/es.html): página localizada para empresas españolas; captura emails para la apertura del servicio en España.
 - [Liste d’attente France (français)](https://isgudtek.github.io/databrokers1/fr.html): page localisée pour entreprises françaises ; capture d’emails pour l’ouverture du service en France.
 - [Warteliste Deutschland (Deutsch)](https://isgudtek.github.io/databrokers1/de.html): lokalisierte Seite für deutsche Unternehmen; E-Mail-Erfassung zum Dienststart in Deutschland.
+- [日本語ウェイトリスト](https://isgudtek.github.io/databrokers1/ja.html): 日本の企業向けローカライズページ。サービス日本公開時のメール取得。
 
 ## Referral program destinations (what the comparison links to)
 
