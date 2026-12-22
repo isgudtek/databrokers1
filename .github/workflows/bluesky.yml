@@ -2,12 +2,12 @@ name: Bluesky promo
 
 on:
   schedule:
-    # weekly, Monday 09:17 UTC (off the top-of-hour to avoid scheduler clusters)
-    - cron: "17 9 * * 1"
+    # every 20 minutes (GitHub cron minimum granularity is 5 min)
+    - cron: "*/20 * * * *"
   workflow_dispatch: {}
 
 permissions:
-  contents: read
+  contents: write   # allows the last-run marker commit (keeps the repo active so GitHub never auto-disables this schedule)
 
 jobs:
   post:
@@ -27,7 +27,18 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Post to Bluesky
+        id: post
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: python scripts/bsky_post.py
+
+      - name: Mark run (prevents 60-day schedule auto-disable)
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          echo "$(date -u +%FT%TZ)" >> scripts/last-run.txt
+          git add scripts/last-run.txt
+          git diff --cached --quiet || git commit -m "chore: promo run marker"
+          git push
