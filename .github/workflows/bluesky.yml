@@ -24,7 +24,7 @@ jobs:
           cache: pip
 
       - name: Install dependencies
-        run: pip install atproto
+        run: pip install -r requirements.txt
 
       - name: Post to Bluesky
         env:
