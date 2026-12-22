@@ -33,12 +33,15 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
         run: python scripts/bsky_post.py
 
-      - name: Mark run (prevents 60-day schedule auto-disable)
-        if: always()
+      - name: Daily activity marker (prevents 60-day schedule auto-disable)
+        if: always() && github.event_name == 'schedule'
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "$(date -u +%FT%TZ)" >> scripts/last-run.txt
-          git add scripts/last-run.txt
-          git diff --cached --quiet || git commit -m "chore: promo run marker"
-          git push
+          TODAY=$(date -u +%F)
+          if ! grep -q "$TODAY" scripts/last-run.txt 2>/dev/null; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            echo "$TODAY" >> scripts/last-run.txt
+            git add scripts/last-run.txt
+            git commit -m "chore: daily promo marker $TODAY"
+            git push
+          fi
